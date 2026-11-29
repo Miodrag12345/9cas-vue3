@@ -1,4 +1,5 @@
 <template>
+  Hello world
   <CreateTask
       @add-task="taskStore.addTask"
       @close-create-task="closeCreateTaskPopup"
