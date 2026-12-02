@@ -1,0 +1,16 @@
+{
+  "name": "ToDo App",
+  "short_name": "todo",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "fffff",
+  "theme_color": "#$DBA87",
+  "description": "This is my do application",
+  "icons": [
+    {
+      "src": "img/icons/pwa.png",
+      "sizes": "200x200",
+      "types": "image/png"
+    }
+  ]
+}
