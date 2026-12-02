@@ -23,6 +23,11 @@ export const useTaskStore=defineStore('taskStore', {
           },
 
     actions: {
+
+     loadAllTasks (){
+       this.tasks=getAllTasks() ?? []
+     },
+
         deleteTask(id: string): void {
             this.tasks = this.tasks.filter((task) => task.id !== id)
             this.saveTasks();
