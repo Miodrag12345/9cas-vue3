@@ -1,50 +1,55 @@
 <template>
-  Hello world
-  <CreateTask
-      @add-task="taskStore.addTask"
-      @close-create-task="closeCreateTaskPopup"
-      v-if="showCreatePopUp"
-  ></CreateTask>
+  <div>
+    <CreateTask
+        v-if="showCreatePopUp"
+        @add-task="addTask"
+        @close-create-task="closeCreateTaskPopUp"
+    />
 
-  <SortTask
-      :prioritySort="taskStore.prioritySort"
-      @update:priority-sort="taskStore.prioritySort = $event"
-      @change-sort="taskStore.changeSort"
-  ></SortTask>
+    <SortTask
+        v-model:prioritySort="taskStore.prioritySort"
+        @change-sort="changeSort"
+    />
 
-
-  <AllTasks
-      :groupedTasks="taskStore.groupedTasks"
-      @show-create-popup="openCreatePopup"
-  ></AllTasks>
+    <AllTasks
+        :groupedTasks="taskStore.groupedTasks"
+        @show-create-popup="openCreatePopup"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted,watch } from "vue";
-import CreateTask from "@/components/tasks/partials/CreateTask.vue";
-import SortTask from "@/components/tasks/partials/SortTask.vue";
-import AllTasks from "@/components/tasks/partials/AllTasks.vue";
-import { useTaskStore } from "@/store/useTaskStore";
-
+import { ref, watch } from 'vue';
+import { useTaskStore } from '@/store/useTaskStore';
+import type { TaskTypes } from '@/Types/TaskTypes';
+import CreateTask from './CreateTask.vue';
+import SortTask from './SortTask.vue';
+import AllTasks from './AllTasks.vue';
 
 const taskStore = useTaskStore();
-const showCreatePopup = ref(false);
+const showCreatePopUp = ref(false);
 
-
-onMounted(() => {
-  taskStore.loadAllTasks();
-});
-
-watch (
+watch(
     () => taskStore.tasks,
-    ()=>{
+    () => {
       taskStore.saveTasks();
-
     },
-    {deep:true}
-)
+    { deep: true }
+);
 
-function openCreatePopup (){
-  showCreatePopup.value=true
+function openCreatePopup() {
+  showCreatePopUp.value = true;
+}
+
+function closeCreateTaskPopUp() {
+  showCreatePopUp.value = false;
+}
+
+function changeSort() {
+  taskStore.changeSort();
+}
+
+function addTask(newTask: TaskTypes) {
+  taskStore.addTask(newTask);
 }
 </script>
