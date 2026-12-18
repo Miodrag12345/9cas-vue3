@@ -1,12 +1,13 @@
 <template>
   <MainComponents name="Toma"></MainComponents>
-  <ToDoList />
-
+  <LoginComponent></LoginComponent>
+  <!-- <ToDoList /> -->
 </template>
 
 <script setup lang="ts">
-import ToDoList from './components/ToDoList.vue'
-import MainComponents from "@/MainComponents.vue";
+// import ToDoList from "@/components/tasks/ToDoList.vue";
+import MainComponents from "@/components/MainComponents.vue";
+import LoginComponent from "@/components/LoginComponent.vue";
 </script>
 
 <style>

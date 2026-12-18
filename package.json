@@ -6,6 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "serve": "vite preview",
+    "watch": "vite build --watch",
     "test": "vitest",
     "test:ui": "vitest-ui",
     "test:watch": "vitest-watch"
