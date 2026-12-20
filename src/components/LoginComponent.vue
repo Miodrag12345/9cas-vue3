@@ -8,6 +8,8 @@
 
     <button type="submit" data-testid="submit-button">Login</button>
 
+    <button v-if="submited"  type="button" @click="resetForm" data-testid="reset-button">Login</button>
+
     <p v-if="submited">Hello {{name}}</p>
 
   </form>
@@ -31,13 +33,17 @@ const submited= ref(false);
 
 
 function submitForm() {
-
-  if(name.value.trim () && password.value.trim) {
-
-    submited.value=true
-
+  if (name.value.trim() && password.value.trim()) {
+    submited.value = true;
   }
+}
+
+function  resetForm () {
+   name.value= '';
+   password.value= '';
+   submited.value=false;
 
 }
+
 
 </script>
