@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/vue";
 import { test, expect, vi } from "vitest";
 import axios from "axios";
+import UserComponent from "@/components/UserComponent.vue";
 
 vi.mock("axios");
 
@@ -78,8 +79,16 @@ const apiResponseMocked = {
     }
 };
 
-test('call dummy json users 1', async () => {
-    const mockedAxios = axios as jest.Mocked<typeof axios>;
+test("test call dumyyjson users 1", async () => {
+    const mockedAxios = axios as jest.Mocked<typeof axios>
+    mockedAxios.get.mockResolvedValue({data:apiResponseMocked});
 
-    mockedAxios.get.mockResolvedValue(apiResponseMocked);
+    render(UserComponent);
+
+    const submitButton=screen.getByTestId("load-user-btn");
+    await fireEvent.click(submitButton);
+
+    const userInfo=await screen.getByTestId("user-info");
+
+    expect(userInfo.textContent).toContain('Emily Johnson')
 });

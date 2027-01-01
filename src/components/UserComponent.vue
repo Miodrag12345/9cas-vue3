@@ -1,6 +1,6 @@
 <template>
   <div v-if="user" data-testid="user-info-div">
-    <p>User info:{{user.firstName}} {{user.lastName}}</p>
+    <p  data-testid="user-info">User info:{{user.firstName}} {{user.lastName}}</p>
     <p>Location:{{user.address.address}}</p>
   </div>
 
