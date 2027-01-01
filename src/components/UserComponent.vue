@@ -1,7 +1,7 @@
 <template>
   <div v-if="user" data-testid="user-info-div">
     <p  data-testid="user-info">User info:{{user.firstName}} {{user.lastName}}</p>
-    <p>Location:{{user.address.address}}</p>
+    <p  data-testid="user-address">Location:{{user.address.address}}</p>
   </div>
 
   <button data-testid="load-user-btn" @click="getUser">Load user</button>

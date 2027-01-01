@@ -89,6 +89,8 @@ test("test call dumyyjson users 1", async () => {
     await fireEvent.click(submitButton);
 
     const userInfo=await screen.getByTestId("user-info");
+    const userAddress=await screen.getByTestId("user-address");
 
-    expect(userInfo.textContent).toContain('Emily Johnson')
-});
+    expect(userInfo.textContent).toContain('Emily Johnson');
+    expect(userAddress.textContent).toContain('626 Main Street');
+})
